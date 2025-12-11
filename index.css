@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---------------------------------------------------- */
+/* 1. CSS Variables for Consistency */
+/* ---------------------------------------------------- */
+:root {
+  /* Colors */
+  --color-matte-black: #0b0f13;
+  --color-accent-blue: #38bdf8;
+  --color-accent-green: #22c55e;
+  --color-accent-red: #ef4444;
+  --color-card-bg: rgba(255,255,255,0.04);
+  --color-text-light: #e5e7eb;
+}
+
+/* ---------------------------------------------------- */
+/* 2. Global Styles (For Dark Theme) */
+/* ---------------------------------------------------- */
+html, body, #root { 
+  height: 100%; 
+}
+
+/* Apply default dark background and text colors to the entire app */
+.dark body {
+  background-color: var(--color-matte-black);
+  color: var(--color-text-light);
+}
+
+/* ---------------------------------------------------- */
+/* 3. Custom Utility Classes (Mapping Variables to Names) */
+/* ---------------------------------------------------- */
+@layer utilities {
+    /* REMOVED: .bg-matte and .card definitions to use direct Tailwind utilities */
+    
+    /* Text Colors */
+    .text-accent-blue { 
+        color: var(--color-accent-blue); 
+    }
+    
+    .text-accent-green { 
+        color: var(--color-accent-green); 
+    }
+
+    .text-accent-red { 
+        color: var(--color-accent-red); 
+    }
+}
+
+/* ---------------------------------------------------- */
+/* 4. Component Styles (For Buttons) */
+/* ---------------------------------------------------- */
+@layer components {
+    .btn-primary { 
+        @apply px-4 py-2 rounded font-semibold transition duration-200;
+        background-color: var(--color-accent-blue); 
+        color: white; 
+    }
+    
+    .btn-danger { 
+        @apply px-4 py-2 rounded font-semibold transition duration-200;
+        background-color: var(--color-accent-red); 
+        color: white; 
+    }
+}

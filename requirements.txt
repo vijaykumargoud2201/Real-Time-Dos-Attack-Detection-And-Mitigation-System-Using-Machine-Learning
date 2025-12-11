@@ -1,0 +1,6 @@
+scikit-learn
+pandas
+joblib
+express
+axios
+cors
